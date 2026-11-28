@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Checkout | roktheory.co" description="Secure checkout at roktheory.co.">
+  <section class="py-16 lg:py-24 bg-cream-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="font-heading text-4xl font-bold text-stone-900 mb-6 text-center">Checkout</h1>
+      <div class="h-1 w-16 bg-earth-700 mx-auto rounded-full mb-10"></div>
+
+      <form id="checkout-form" class="space-y-8" novalidate>
+        <!-- Contact -->
+        <div class="bg-white border border-stone-200 rounded-lg p-6">
+          <h2 class="font-heading text-lg font-bold text-stone-900 mb-4">Contact Information</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm text-stone-600 mb-1" for="chk-email">Email</label>
+              <input id="chk-email" type="email" placeholder="your@email.com" required class="w-full border border-stone-300 rounded px-4 py-3 text-stone-900 focus:outline-none focus:border-earth-700" />
+              <p class="text-red-600 text-xs mt-1 hidden" data-error="email">Please enter a valid email.</p>
+            </div>
+            <div>
+              <label class="block text-sm text-stone-600 mb-1" for="chk-phone">Phone number</label>
+              <input id="chk-phone" type="tel" placeholder="+91 98765 43210" required class="w-full border border-stone-300 rounded px-4 py-3 text-stone-900 focus:outline-none focus:border-earth-700" />
+              <p class="text-red-600 text-xs mt-1 hidden" data-error="phone">Please enter a phone number.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping -->
+        <div class="bg-white border border-stone-200 rounded-lg p-6">
+          <h2 class="font-heading text-lg font-bold text-stone-900 mb-4">Shipping Address</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <input id="chk-fname" type="text" placeholder="First name" required class="w-full border border-stone-300 rounded px-4 py-3 text-stone-900 focus:outline-none focus:border-earth-700" />
+              <p class="text-red-600 text-xs mt-1 hidden" data-error="fname">Required.</p>
+            </div>
+            <div>
+              <input id="chk-lname" type="text" placeholder="Last name" required class="w-full border border-stone-300 rounded px-4 py-3 text-stone-900 focus:outline-none focus:border-earth-700" />
+              <p class="text-red-600 text-xs mt-1 hidden" data-error="lname">Required.</p>
+            </div>
+            <div class="sm:col-span-2">
+              <input id="chk-addr" type="text" placeholder="Address" required class="w-full border border-stone-300 rounded px-4 py-3 text-stone-900 focus:outline-none focus:border-earth-700" />
+              <p class="text-red-600 text-xs mt-1 hidden" data-error="addr">Required.</p>
+            </div>
+            <div>
+              <input id="chk-city" type="text" placeholder="City" required class="w-full border border-stone-300 rounded px-4 py-3 text-stone-900 focus:outline-none focus:border-earth-700" />
+              <p class="text-red-600 text-xs mt-1 hidden" data-error="city">Required.</p>
+            </div>
+            <div>
+              <input id="chk-pin" type="text" placeholder="PIN code" required class="w-full border border-stone-300 rounded px-4 py-3 text-stone-900 focus:outline-none focus:border-earth-700" />
+              <p class="text-red-600 text-xs mt-1 hidden" data-error="pin">Required.</p>
+            </div>
+            <div class="sm:col-span-2">
+              <input id="chk-state" type="text" placeholder="State" required class="w-full border border-stone-300 rounded px-4 py-3 text-stone-900 focus:outline-none focus:border-earth-700" />
+              <p class="text-red-600 text-xs mt-1 hidden" data-error="state">Required.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment method selection (mock UI) -->
+        <div class="bg-white border border-stone-200 rounded-lg p-6">
+          <h2 class="font-heading text-lg font-bold text-stone-900 mb-4">Payment Method</h2>
+          <div class="space-y-3">
+            <label class="flex items-center gap-3 p-4 border border-stone-200 rounded cursor-pointer hover:border-earth-700 transition-colors">
+              <input type="radio" name="payment" value="card" checked class="accent-earth-700" />
+              <span class="text-stone-900">Credit / Debit Card</span>
+            </label>
+            <label class="flex items-center gap-3 p-4 border border-stone-200 rounded cursor-pointer hover:border-earth-700 transition-colors">
+              <input type="radio" name="payment" value="upi" class="accent-earth-700" />
+              <span class="text-stone-900">UPI</span>
+            </label>
+            <label class="flex items-center gap-3 p-4 border border-stone-200 rounded cursor-pointer hover:border-earth-700 transition-colors">
+              <input type="radio" name="payment" value="cod" class="accent-earth-700" />
+              <span class="text-stone-900">Cash on Delivery</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Order summary -->
+        <div class="bg-white border border-stone-200 rounded-lg p-6">
+          <h2 class="font-heading text-lg font-bold text-stone-900 mb-4">Order Summary</h2>
+          <div id="checkout-items" class="space-y-3 mb-4 border-b border-stone-200 pb-4"></div>
+          <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-stone-600"><span>Subtotal</span><span id="chk-subtotal">₹0</span></div>
+            <div class="flex justify-between text-stone-600"><span>Shipping</span><span id="chk-shipping">Calculated after address</span></div>
+          </div>
+          <div class="flex justify-between text-lg font-bold text-stone-900 border-t border-stone-200 pt-4">
+            <span>Total</span>
+            <span id="chk-total">₹0</span>
+          </div>
+        </div>
+
+        <button type="submit" id="chk-submit" class="w-full bg-earth-700 hover:bg-earth-600 text-cream-50 py-4 rounded font-medium uppercase tracking-wider text-sm transition-colors">
+          Complete Order
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function() {
+      function initCheckout() {
+        if (typeof window.getCartItems !== 'function') {
+          setTimeout(initCheckout, 50);
+          return;
+        }
+
+        var cart = window.getCartItems();
+        var itemsContainer = document.getElementById('checkout-items');
+        var subtotalEl = document.getElementById('chk-subtotal');
+        var totalEl = document.getElementById('chk-total');
+        var shippingEl = document.getElementById('chk-shipping');
+
+        if (cart.length > 0 && itemsContainer) {
+          itemsContainer.innerHTML = cart.map(function(item) {
+            return '<div class="flex justify-between text-sm">' +
+              '<span class="text-stone-600">' + item.name + ' × ' + item.quantity + '</span>' +
+              '<span class="text-stone-900">₹' + (item.price * item.quantity).toLocaleString('en-IN') + '</span>' +
+            '</div>';
+          }).join('');
+        } else if (itemsContainer) {
+          itemsContainer.innerHTML = '<p class="text-sm text-stone-400">Your cart is empty.</p>';
+        }
+
+        var subtotal = window.getCartTotal();
+        var shipping = subtotal >= 2999 ? 0 : 99;
+        if (subtotalEl) subtotalEl.textContent = '₹' + subtotal.toLocaleString('en-IN');
+        if (shippingEl) shippingEl.textContent = shipping === 0 ? 'Free' : '₹99';
+        if (totalEl) totalEl.textContent = '₹' + (subtotal + shipping).toLocaleString('en-IN');
+
+        // Validation
+        var form = document.getElementById('checkout-form');
+        if (!form) return;
+
+        function showError(id, show) {
+          var el = document.querySelector('[data-error="' + id + '"]');
+          var input = document.getElementById('chk-' + id);
+          if (el) el.classList.toggle('hidden', !show);
+          if (input) input.classList.toggle('border-red-500', show);
+          if (input) input.classList.toggle('border-stone-300', !show);
+        }
+
+        function validate() {
+          var valid = true;
+          var email = document.getElementById('chk-email');
+          if (!email.value || email.value.indexOf('@') === -1) { showError('email', true); valid = false; }
+          else showError('email', false);
+
+          var phone = document.getElementById('chk-phone');
+          if (!phone.value) { showError('phone', true); valid = false; }
+          else showError('phone', false);
+
+          ['fname','lname','addr','city','pin','state'].forEach(function(f) {
+            var el = document.getElementById('chk-' + f);
+            if (!el.value.trim()) { showError(f, true); valid = false; }
+            else showError(f, false);
+          });
+
+          return valid;
+        }
+
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (validate()) {
+            window.location.href = '/order-confirmation/';
+          } else {
+            if (typeof window.showToast === 'function') window.showToast('Please fill in all required fields.', 'error');
+          }
+        });
+      }
+      initCheckout();
+    })();
+  </script>
+</BaseLayout>

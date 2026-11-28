@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Shipping & Delivery | roktheory.co" description="Shipping and delivery information for roktheory.co.">
+  <section class="py-16 lg:py-24 bg-cream-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="font-heading text-4xl font-bold text-stone-900 mb-6 text-center">Shipping & Delivery</h1>
+      <div class="h-1 w-16 bg-earth-700 mx-auto rounded-full mb-10"></div>
+
+      <div class="prose prose-stone max-w-none">
+        <h2 class="font-heading text-2xl font-bold text-stone-900 mt-8 mb-4">Shipping Rates</h2>
+        <div class="bg-white border border-stone-200 rounded-lg overflow-hidden mb-6">
+          <table class="w-full text-sm">
+            <thead class="bg-stone-100">
+              <tr>
+                <th class="text-left px-4 py-3 font-medium text-stone-900">Order Value</th>
+                <th class="text-left px-4 py-3 font-medium text-stone-900">Shipping Cost</th>
+                <th class="text-left px-4 py-3 font-medium text-stone-900">Delivery Time</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              <tr>
+                <td class="px-4 py-3 text-stone-600">Under ₹999</td>
+                <td class="px-4 py-3 text-stone-600">₹99</td>
+                <td class="px-4 py-3 text-stone-600">3–7 days</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-stone-600">₹999 – ₹2,998</td>
+                <td class="px-4 py-3 text-stone-600">₹49</td>
+                <td class="px-4 py-3 text-stone-600">3–7 days</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 text-stone-600">₹2,999+</td>
+                <td class="px-4 py-3 font-medium text-earth-700">FREE</td>
+                <td class="px-4 py-3 text-stone-600">3–7 days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="font-heading text-2xl font-bold text-stone-900 mt-8 mb-4">Processing Time</h2>
+        <p class="text-stone-600 leading-relaxed mb-6">
+          Orders are processed within 1–2 business days. During sales or holiday periods, processing may take up to 3 business days. You will receive an email confirmation with tracking details once your order ships.
+        </p>
+
+        <h2 class="font-heading text-2xl font-bold text-stone-900 mt-8 mb-4">Packaging</h2>
+        <p class="text-stone-600 leading-relaxed mb-6">
+          We use recycled cardboard boxes, paper padding, and biodegradable packing peanuts. Fragile decor items are wrapped in custom foam inserts. We include a handwritten thank-you card with every order.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

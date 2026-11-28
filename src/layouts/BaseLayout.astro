@@ -1,0 +1,435 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = 'roktheory.co | Toys & Decor, Built to Last', 
+  description = 'Discover durable toys and timeless decor at roktheory.co. Built to last, designed to love.' 
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-cream-50 text-stone-900 antialiased min-h-screen flex flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[70] focus:bg-earth-700 focus:text-cream-50 focus:px-4 focus:py-2 focus:rounded focus:font-medium focus:text-sm">Skip to content</a>
+    <slot name="header">
+      <header class="sticky top-0 z-50 bg-stone-900/95 backdrop-blur-sm border-b border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16 lg:h-20">
+            <!-- Logo -->
+            <a href="/" class="flex items-center gap-2 group">
+              <span class="text-xl lg:text-2xl font-heading font-bold text-cream-50 tracking-wider group-hover:text-stone-200 transition-colors">
+                ROKTHEORY
+              </span>
+              <span class="hidden sm:inline text-[10px] uppercase tracking-widest text-stone-400 font-body">
+                .co
+              </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+              <a href="/shop/" class="text-sm font-medium text-stone-300 hover:text-cream-50 transition-colors uppercase tracking-wider">
+                Shop
+              </a>
+              <a href="/shop/toys/" class="text-sm font-medium text-stone-300 hover:text-cream-50 transition-colors uppercase tracking-wider">
+                Toys
+              </a>
+              <a href="/shop/decor/" class="text-sm font-medium text-stone-300 hover:text-cream-50 transition-colors uppercase tracking-wider">
+                Decor
+              </a>
+              <a href="/about/" class="text-sm font-medium text-stone-300 hover:text-cream-50 transition-colors uppercase tracking-wider">
+                About
+              </a>
+              <a href="/contact/" class="text-sm font-medium text-stone-300 hover:text-cream-50 transition-colors uppercase tracking-wider">
+                Contact
+              </a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+              <button aria-label="Search" class="p-2 text-stone-300 hover:text-cream-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </button>
+              <a href="/cart/" aria-label="Cart" class="p-2 text-stone-300 hover:text-cream-50 transition-colors relative">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-earth-700 text-cream-50 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+              </a>
+              
+              <!-- Mobile menu button -->
+              <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 text-stone-300 hover:text-cream-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-stone-800 bg-stone-900">
+          <div class="px-4 py-4 space-y-3">
+            <a href="/shop/" class="block text-sm font-medium text-stone-300 hover:text-cream-50 uppercase tracking-wider">Shop</a>
+            <a href="/shop/toys/" class="block text-sm font-medium text-stone-300 hover:text-cream-50 uppercase tracking-wider">Toys</a>
+            <a href="/shop/decor/" class="block text-sm font-medium text-stone-300 hover:text-cream-50 uppercase tracking-wider">Decor</a>
+            <a href="/about/" class="block text-sm font-medium text-stone-300 hover:text-cream-50 uppercase tracking-wider">About</a>
+            <a href="/contact/" class="block text-sm font-medium text-stone-300 hover:text-cream-50 uppercase tracking-wider">Contact</a>
+          </div>
+        </div>
+      </header>
+    </slot>
+
+    <main id="main-content" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+
+    <!-- Search Overlay -->
+    <div id="search-overlay" class="hidden fixed inset-0 z-[60] bg-stone-900/95 backdrop-blur-sm">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+        <div class="flex items-center gap-4 mb-8">
+          <input 
+            id="search-input"
+            type="text" 
+            placeholder="Search toys, decor, and more..."
+            class="flex-1 bg-transparent border-b-2 border-stone-600 text-cream-50 text-xl py-3 focus:outline-none focus:border-earth-500 placeholder:text-stone-500"
+          />
+          <button id="search-close" class="text-stone-400 hover:text-cream-50 transition-colors p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="search-results" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+
+    <footer class="bg-stone-900 border-t border-stone-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <!-- Brand -->
+          <div class="space-y-4">
+            <a href="/" class="inline-block">
+              <span class="text-xl font-heading font-bold text-cream-50 tracking-wider">ROKTHEORY</span>
+            </a>
+            <p class="text-sm text-stone-400 leading-relaxed">
+              Toys & Decor, Built to Last. Curated essentials for play and home.
+            </p>
+            <div class="flex items-center gap-4 pt-2">
+              <a href="#" aria-label="Instagram" class="text-stone-400 hover:text-cream-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </a>
+              <a href="#" aria-label="Pinterest" class="text-stone-400 hover:text-cream-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="8" y2="21"/><path d="M6 12a6 6 0 0 1 12 0c0 4-2 6-4 8"/></svg>
+              </a>
+              <a href="#" aria-label="Facebook" class="text-stone-400 hover:text-cream-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="#" aria-label="TikTok" class="text-stone-400 hover:text-cream-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Shop -->
+          <div>
+            <h4 class="font-heading font-semibold text-cream-50 mb-4 tracking-wider text-sm uppercase">Shop</h4>
+            <ul class="space-y-2">
+              <li><a href="/shop/toys/" class="text-sm text-stone-400 hover:text-cream-50 transition-colors">Toys</a></li>
+              <li><a href="/shop/decor/" class="text-sm text-stone-400 hover:text-cream-50 transition-colors">Decor</a></li>
+              <li><a href="/shop/" class="text-sm text-stone-400 hover:text-cream-50 transition-colors">All Products</a></li>
+              <li><a href="/shop/" class="text-sm text-stone-400 hover:text-cream-50 transition-colors">New Arrivals</a></li>
+              <li><a href="/shop/" class="text-sm text-stone-400 hover:text-cream-50 transition-colors">Best Sellers</a></li>
+            </ul>
+          </div>
+
+          <!-- Support -->
+          <div>
+            <h4 class="font-heading font-semibold text-cream-50 mb-4 tracking-wider text-sm uppercase">Support</h4>
+            <ul class="space-y-2">
+              <li><a href="/faq/" class="text-sm text-stone-400 hover:text-cream-50 transition-colors">FAQ</a></li>
+              <li><a href="/shipping/" class="text-sm text-stone-400 hover:text-cream-50 transition-colors">Shipping & Delivery</a></li>
+              <li><a href="/returns/" class="text-sm text-stone-400 hover:text-cream-50 transition-colors">Returns & Refunds</a></li>
+              <li><a href="/contact/" class="text-sm text-stone-400 hover:text-cream-50 transition-colors">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div>
+            <h4 class="font-heading font-semibold text-cream-50 mb-4 tracking-wider text-sm uppercase">Stay Solid</h4>
+            <p class="text-sm text-stone-400 mb-4">Subscribe for new drops, offers, and decor tips.</p>
+            <form class="flex gap-2" onsubmit="event.preventDefault(); alert('Thanks for subscribing! (Frontend demo)')">
+              <input 
+                type="email" 
+                placeholder="your@email.com" 
+                class="flex-1 bg-stone-800 border border-stone-700 rounded px-3 py-2 text-sm text-cream-50 placeholder:text-stone-500 focus:outline-none focus:border-earth-500"
+              />
+              <button type="submit" class="bg-earth-700 hover:bg-earth-600 text-cream-50 px-4 py-2 rounded text-sm font-medium transition-colors uppercase tracking-wider">
+                Join
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs text-stone-500">© {new Date().getFullYear()} roktheory.co. All rights reserved.</p>
+          <div class="flex items-center gap-6">
+            <a href="/privacy/" class="text-xs text-stone-500 hover:text-stone-300 transition-colors">Privacy Policy</a>
+            <a href="/terms/" class="text-xs text-stone-500 hover:text-stone-300 transition-colors">Terms & Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[70] bg-stone-900 text-cream-50 px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3" role="status" aria-live="polite">
+      <span id="toast-icon"></span>
+      <span id="toast-msg" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- Scroll to top -->
+    <button id="scroll-top" class="fixed bottom-6 left-6 z-[70] bg-earth-700 text-cream-50 w-10 h-10 rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-earth-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-earth-700" aria-label="Scroll to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+
+    <!-- Cart + Wishlist globals + event delegation (is:inline prevents Astro bundling) -->
+    <script is:inline>
+      (function() {
+        const CART_KEY = 'roktheory_cart';
+        const WISHLIST_KEY = 'roktheory_wishlist';
+
+        function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } }
+        function saveCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); window.updateCartBadge(); }
+
+        window.updateCartBadge = function() {
+          const cart = getCart();
+          const totalItems = cart.reduce(function(s, i){ return s + i.quantity; }, 0);
+          const badge = document.getElementById('cart-count');
+          if (badge) { badge.textContent = totalItems; badge.classList.toggle('hidden', totalItems === 0); }
+        };
+        window.addToCart = function(product) {
+          const cart = getCart();
+          const existing = cart.find(function(i){ return i.id === product.id; });
+          if (existing) existing.quantity += 1; else cart.push(Object.assign({}, product, {quantity: 1}));
+          saveCart(cart);
+        };
+        window.removeFromCart = function(id) { saveCart(getCart().filter(function(i){ return i.id !== id; })); };
+        window.updateQuantity = function(id, qty) {
+          const cart = getCart();
+          const item = cart.find(function(i){ return i.id === id; });
+          if (item) { item.quantity = Math.max(1, qty); saveCart(cart); }
+        };
+        window.getCartItems = function() { return getCart(); };
+        window.getCartTotal = function() { return getCart().reduce(function(s, i){ return s + i.price * i.quantity; }, 0); };
+        window.clearCart = function() { localStorage.removeItem(CART_KEY); window.updateCartBadge(); };
+
+        function getWishlist() { try { return JSON.parse(localStorage.getItem(WISHLIST_KEY)) || []; } catch { return []; } }
+        function saveWishlist(w) { localStorage.setItem(WISHLIST_KEY, JSON.stringify(w)); }
+        window.toggleWishlist = function(id) {
+          const w = getWishlist();
+          const idx = w.indexOf(id);
+          if (idx > -1) w.splice(idx, 1); else w.push(id);
+          saveWishlist(w);
+          return idx === -1;
+        };
+        window.isInWishlist = function(id) { return getWishlist().includes(id); };
+
+        // Mobile menu
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+          menuBtn.addEventListener('click', function() { mobileMenu.classList.toggle('hidden'); });
+        }
+
+        // Search overlay
+        var searchBtn = document.querySelector('header button[aria-label="Search"]');
+        var searchOverlay = document.getElementById('search-overlay');
+        var searchClose = document.getElementById('search-close');
+        if (searchBtn && searchOverlay) {
+          searchBtn.addEventListener('click', function() { searchOverlay.classList.remove('hidden'); document.getElementById('search-input')?.focus(); });
+        }
+        if (searchClose && searchOverlay) {
+          searchClose.addEventListener('click', function() { searchOverlay.classList.add('hidden'); });
+        }
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && searchOverlay) searchOverlay.classList.add('hidden');
+        });
+
+        // Search functionality
+        var searchInput = document.getElementById('search-input');
+        var searchResults = document.getElementById('search-results');
+        if (searchInput && searchResults) {
+          var productData = [
+            {id:1,name:"Teddy the Bear",slug:"teddy-the-bear",category:"toys",price:1299,image:"Teddy%20the%20Bear"},
+            {id:2,name:"Wooden Block Castle",slug:"wooden-block-castle",category:"toys",price:1599,image:"Wooden%20Block%20Castle"},
+            {id:3,name:"Alphabet Puzzle Mat",slug:"alphabet-puzzle-mat",category:"toys",price:999,image:"Alphabet%20Puzzle%20Mat"},
+            {id:4,name:"Rocket Ship Builder",slug:"rocket-ship-builder",category:"toys",price:2499,image:"Rocket%20Ship%20Builder"},
+            {id:5,name:"Sleepy Fox Plush",slug:"sleepy-fox-plush",category:"toys",price:899,image:"Sleepy%20Fox%20Plush"},
+            {id:6,name:"Dinosaur Excavation Kit",slug:"dinosaur-excavation-kit",category:"toys",price:799,image:"Dinosaur%20Excavation%20Kit"},
+            {id:7,name:"Rainbow Stacking Rings",slug:"rainbow-stacking-rings",category:"toys",price:649,image:"Rainbow%20Stacking%20Rings"},
+            {id:8,name:"Bunny Night Light",slug:"bunny-night-light",category:"toys",price:1299,image:"Bunny%20Night%20Light"},
+            {id:9,name:"Safari Animal Figurines",slug:"safari-animal-figurines",category:"toys",price:1199,image:"Safari%20Animal%20Figurines"},
+            {id:10,name:"Marble Run Tower",slug:"marble-run-tower",category:"toys",price:1999,image:"Marble%20Run%20Tower"},
+            {id:11,name:"Lullaby Music Box",slug:"lullaby-music-box",category:"toys",price:1799,image:"Lullaby%20Music%20Box"},
+            {id:12,name:"Mini Gardening Set",slug:"mini-gardening-set",category:"toys",price:1399,image:"Mini%20Gardening%20Set"},
+            {id:13,name:"Stone Texture Vase",slug:"stone-texture-vase",category:"decor",price:1899,image:"Stone%20Texture%20Vase"},
+            {id:14,name:"Terrazzo Table Lamp",slug:"terrazzo-table-lamp",category:"decor",price:2999,image:"Terrazzo%20Table%20Lamp"},
+            {id:15,name:"Abstract Line Wall Art",slug:"abstract-line-wall-art",category:"decor",price:2499,image:"Abstract%20Line%20Wall%20Art"},
+            {id:16,name:"Woven Jute Basket Set",slug:"woven-jute-basket-set",category:"decor",price:1499,image:"Woven%20Jute%20Basket%20Set"},
+            {id:17,name:"Brass Arch Mirror",slug:"brass-arch-mirror",category:"decor",price:4999,image:"Brass%20Arch%20Mirror"},
+            {id:18,name:"Pendant Dome Light",slug:"pendant-dome-light",category:"decor",price:2799,image:"Pendant%20Dome%20Light"},
+            {id:19,name:"Botanical Print Triptych",slug:"botanical-print-triptych",category:"decor",price:2899,image:"Botanical%20Print%20Triptych"},
+            {id:20,name:"Carved Wood Figurine",slug:"carved-wood-figurine",category:"decor",price:1299,image:"Carved%20Wood%20Figurine"},
+            {id:21,name:"Ribbed Glass Candleholder",slug:"ribbed-glass-candleholder",category:"decor",price:899,image:"Ribbed%20Glass%20Candleholder"},
+            {id:22,name:"Woven Wall Hanging",slug:"woven-wall-hanging",category:"decor",price:2199,image:"Woven%20Wall%20Hanging"},
+            {id:23,name:"Concrete Planter Trio",slug:"concrete-planter-trio",category:"decor",price:1599,image:"Concrete%20Planter%20Trio"},
+            {id:24,name:"Linen Throw Cushion",slug:"linen-throw-cushion",category:"decor",price:999,image:"Linen%20Throw%20Cushion"}
+          ];
+
+          function doSearch(query) {
+            var lower = query.toLowerCase().trim();
+            if (!lower) { searchResults.innerHTML = ''; return; }
+            var results = productData.filter(function(p){
+              return p.name.toLowerCase().indexOf(lower) !== -1 || p.category.toLowerCase().indexOf(lower) !== -1;
+            });
+            searchResults.innerHTML = results.length ? results.map(function(p){
+              return '<a href="/product/'+p.slug+'/" class="block bg-stone-800 rounded overflow-hidden group" onclick="document.getElementById(\'search-overlay\').classList.add(\'hidden\')">' +
+                '<img src="https://placehold.co/300x300/292524/e7e5e4?text='+p.image+'" alt="'+p.name+'" class="w-full aspect-square object-cover"/>' +
+                '<div class="p-3"><p class="text-[10px] uppercase tracking-widest text-stone-500">'+p.category+'</p>' +
+                '<p class="text-cream-50 font-medium text-sm truncate">'+p.name+'</p>' +
+                '<p class="text-earth-500 text-sm">₹'+p.price.toLocaleString('en-IN')+'</p></div></a>';
+            }).join('') : '<p class="text-stone-400 col-span-full text-center py-8">No products found.</p>';
+          }
+
+          var searchTimeout;
+          searchInput.addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(function(){ doSearch(e.target.value); }, 300);
+          });
+        }
+
+        // Event delegation: Add to Cart buttons
+        document.addEventListener('click', function(e) {
+          var btn = e.target.closest('.add-to-cart-btn');
+          if (!btn) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var product = {
+            id: parseInt(btn.dataset.id),
+            name: btn.dataset.name,
+            slug: btn.dataset.slug,
+            price: parseInt(btn.dataset.price),
+            image: btn.dataset.image,
+            category: btn.dataset.category
+          };
+          window.addToCart(product);
+          window.showToast(product.name + ' added to cart', 'success');
+          btn.textContent = 'Added!';
+          btn.classList.add('bg-earth-700', 'text-cream-50');
+          setTimeout(function() {
+            btn.textContent = 'Add to Cart';
+            btn.classList.remove('bg-earth-700', 'text-cream-50');
+          }, 1500);
+        });
+
+        // Event delegation: Cart page quantity buttons
+        document.addEventListener('click', function(e) {
+          var dec = e.target.closest('[data-action="dec"]');
+          if (dec) {
+            e.preventDefault();
+            var id = parseInt(dec.dataset.id);
+            var qtyEl = document.getElementById('qty-' + id);
+            if (qtyEl) {
+              var newQty = parseInt(qtyEl.textContent) - 1;
+              if (newQty >= 1) {
+                window.updateQuantity(id, newQty);
+                qtyEl.textContent = newQty;
+              } else {
+                window.removeFromCart(id);
+                var row = dec.closest('[data-cart-item]');
+                if (row) row.remove();
+                if (typeof window.renderCart === 'function') window.renderCart();
+              }
+            }
+          }
+          var inc = e.target.closest('[data-action="inc"]');
+          if (inc) {
+            e.preventDefault();
+            var id = parseInt(inc.dataset.id);
+            var qtyEl = document.getElementById('qty-' + id);
+            if (qtyEl) {
+              var newQty = parseInt(qtyEl.textContent) + 1;
+              window.updateQuantity(id, newQty); qtyEl.textContent = newQty;
+            }
+          }
+          var rem = e.target.closest('[data-action="remove"]');
+          if (rem) {
+            e.preventDefault();
+            window.removeFromCart(parseInt(rem.dataset.id));
+            var row = rem.closest('[data-cart-item]');
+            if (row) row.remove();
+            if (typeof window.renderCart === 'function') window.renderCart();
+          }
+        });
+
+        // Toast notification system
+        var toastEl = document.getElementById('toast');
+        var toastMsg = document.getElementById('toast-msg');
+        var toastIcon = document.getElementById('toast-icon');
+        var toastTimeout;
+        window.showToast = function(msg, type) {
+          type = type || 'success';
+          toastMsg.textContent = msg;
+          if (type === 'success') {
+            toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8D6E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+          } else if (type === 'error') {
+            toastIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>';
+          } else {
+            toastIcon.innerHTML = '';
+          }
+          toastEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(function() {
+            toastEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+          }, 3000);
+        };
+
+        // Scroll-to-top
+        var scrollTopBtn = document.getElementById('scroll-top');
+        if (scrollTopBtn) {
+          window.addEventListener('scroll', function() {
+            scrollTopBtn.classList.toggle('opacity-0', window.scrollY < 400);
+            scrollTopBtn.classList.toggle('pointer-events-none', window.scrollY < 400);
+          });
+          scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        // Search overlay: return focus on Escape
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && searchOverlay) {
+            var wasOpen = !searchOverlay.classList.contains('hidden');
+            searchOverlay.classList.add('hidden');
+            if (wasOpen && searchBtn) searchBtn.focus();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/astro/SectionHeading.astro';
+import ProductCard from '../../components/astro/ProductCard.astro';
+import { getProductsByCategory } from '../../data/products.js';
+
+const decor = getProductsByCategory('decor');
+---
+
+<BaseLayout title="Shop Decor | roktheory.co" description="Timeless decor for every room.">
+  <!-- Category Hero -->
+  <section class="bg-stone-900 py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-heading text-4xl lg:text-5xl font-bold text-cream-50 mb-4">Decor</h1>
+      <p class="text-stone-300 max-w-xl mx-auto">Timeless pieces that bring warmth and character to your space.</p>
+    </div>
+  </section>
+
+  <section class="py-12 lg:py-16 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-8">
+        <p class="text-sm text-stone-500">Showing {decor.length} products</p>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+        {decor.map(product => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

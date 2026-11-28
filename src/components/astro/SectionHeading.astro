@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  centered?: boolean;
+}
+
+const { title, subtitle, centered = true } = Astro.props;
+---
+
+<div class={`mb-8 lg:mb-12 ${centered ? 'text-center' : ''}`}>
+  <h2 class="font-heading text-2xl lg:text-3xl font-bold text-stone-900 tracking-wide">{title}</h2>
+  {subtitle && (
+    <p class="mt-2 text-stone-500 max-w-xl mx-auto">{subtitle}</p>
+  )}
+  <div class={centered ? 'mt-4 h-1 w-16 bg-earth-700 mx-auto rounded-full' : 'mt-4 h-1 w-16 bg-earth-700 rounded-full'}></div>
+</div>

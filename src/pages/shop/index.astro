@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/astro/SectionHeading.astro';
+import ProductCard from '../../components/astro/ProductCard.astro';
+import { products } from '../../data/products.js';
+---
+
+<BaseLayout title="Shop All | roktheory.co" description="Browse all toys and decor at roktheory.co.">
+  <section class="py-12 lg:py-16 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading title="Shop All" subtitle="Every toy and decor piece in one place." />
+      
+      <!-- Filters -->
+      <div class="flex flex-wrap items-center gap-3 mb-8">
+        <select id="filter-category" class="bg-white border border-stone-300 rounded px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-earth-700">
+          <option value="all">All Categories</option>
+          <option value="toys">Toys</option>
+          <option value="decor">Decor</option>
+        </select>
+
+        <select id="filter-sort" class="bg-white border border-stone-300 rounded px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-earth-700">
+          <option value="default">Sort by</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+
+        <button id="filter-reset" class="text-sm text-earth-700 hover:text-earth-600 font-medium hidden">Reset Filters</button>
+      </div>
+
+      <p id="result-count" class="text-sm text-stone-500 mb-4">Showing {products.length} products</p>
+      
+      <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+        {products.map(product => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    var grid = document.getElementById('product-grid');
+    var cards = Array.from(grid.children);
+    var resultCount = document.getElementById('result-count');
+    var resetBtn = document.getElementById('filter-reset');
+    var catSelect = document.getElementById('filter-category');
+    var sortSelect = document.getElementById('filter-sort');
+
+    function getCardData(card) {
+      return {
+        el: card,
+        category: card.dataset.category || '',
+        price: parseInt(card.dataset.price || '0'),
+        rating: parseFloat(card.dataset.rating || '0')
+      };
+    }
+
+    function applyFilters() {
+      var category = catSelect.value;
+      var sort = sortSelect.value;
+
+      var visible = cards.map(getCardData);
+
+      if (category !== 'all') {
+        visible = visible.filter(function(p) { return p.category === category; });
+      }
+
+      if (sort === 'price-asc') visible.sort(function(a, b) { return a.price - b.price; });
+      else if (sort === 'price-desc') visible.sort(function(a, b) { return b.price - a.price; });
+      else if (sort === 'rating') visible.sort(function(a, b) { return b.rating - a.rating; });
+
+      // Re-append sorted cards in new order
+      visible.forEach(function(p) { grid.appendChild(p.el); });
+      cards.forEach(function(c) { c.classList.add('hidden'); });
+      visible.forEach(function(p) { p.el.classList.remove('hidden'); });
+
+      resultCount.textContent = 'Showing ' + visible.length + ' product' + (visible.length !== 1 ? 's' : '');
+      resetBtn.classList.toggle('hidden', category === 'all' && sort === 'default');
+    }
+
+    catSelect.addEventListener('change', applyFilters);
+    sortSelect.addEventListener('change', applyFilters);
+    resetBtn.addEventListener('click', function() {
+      catSelect.value = 'all';
+      sortSelect.value = 'default';
+      // Reset to original order
+      cards.forEach(function(c) { grid.appendChild(c); });
+      applyFilters();
+    });
+  </script>
+</BaseLayout>

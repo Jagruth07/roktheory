@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/astro/SectionHeading.astro';
+import ProductCard from '../components/astro/ProductCard.astro';
+import { products, getFeaturedProducts, getNewArrivals } from '../data/products.js';
+
+const featured = getFeaturedProducts();
+const newArrivals = getNewArrivals();
+---
+
+<BaseLayout 
+  title="roktheory.co | Toys & Decor, Built to Last"
+  description="Discover durable toys and timeless decor at roktheory.co. Built to last, designed to love."
+>
+  
+  <!-- Hero -->
+  <section class="relative bg-stone-900 overflow-hidden">
+    <div class="absolute inset-0 opacity-30">
+      <div class="absolute inset-0 bg-gradient-to-br from-stone-800 via-stone-900 to-earth-900"></div>
+      <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.05%22/%3E%3C/svg%3E');"></div>
+    </div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+      <div class="max-w-2xl">
+        <p class="text-earth-500 font-medium uppercase tracking-[0.2em] text-sm mb-4">Toys & Decor</p>
+        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-cream-50 leading-[1.1] mb-6">
+          Built to Last.
+          <br />
+          <span class="text-stone-400">Designed to Love.</span>
+        </h1>
+        <p class="text-lg text-stone-300 mb-8 max-w-lg leading-relaxed">
+          Curated essentials for play and home. Durable toys that spark imagination. Timeless decor that anchors your space.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/shop/" class="inline-flex items-center bg-earth-700 hover:bg-earth-600 text-cream-50 px-8 py-3.5 rounded font-medium uppercase tracking-wider text-sm transition-colors">
+            Shop All
+          </a>
+          <a href="/shop/toys/" class="inline-flex items-center border border-stone-600 hover:border-cream-50 text-cream-50 px-8 py-3.5 rounded font-medium uppercase tracking-wider text-sm transition-colors">
+            Explore Toys
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Split -->
+  <section class="py-16 lg:py-20 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <a href="/shop/toys/" class="group relative overflow-hidden rounded-lg aspect-[4/3] md:aspect-[16/10]">
+          <img 
+            src="https://placehold.co/800x500/292524/e7e5e4?text=Toys" 
+            alt="Toys category"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 lg:p-8">
+            <h3 class="font-heading text-2xl lg:text-3xl font-bold text-cream-50 mb-2">Toys</h3>
+            <p class="text-stone-300 text-sm mb-4 max-w-xs">Durable, safe, and built for endless adventures.</p>
+            <span class="inline-flex items-center text-cream-50 text-sm font-medium uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+              Shop Toys →
+            </span>
+          </div>
+        </a>
+
+        <a href="/shop/decor/" class="group relative overflow-hidden rounded-lg aspect-[4/3] md:aspect-[16/10]">
+          <img 
+            src="https://placehold.co/800x500/1c1917/e7e5e4?text=Decor" 
+            alt="Decor category"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 lg:p-8">
+            <h3 class="font-heading text-2xl lg:text-3xl font-bold text-cream-50 mb-2">Decor</h3>
+            <p class="text-stone-300 text-sm mb-4 max-w-xs">Timeless pieces that bring warmth and character to any room.</p>
+            <span class="inline-flex items-center text-cream-50 text-sm font-medium uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+              Shop Decor →
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="py-16 lg:py-20 bg-stone-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading 
+        title="Best Sellers" 
+        subtitle="Customer favourites that stand the test of time."
+      />
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-6">
+        {featured.map(product => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+      
+      <div class="text-center mt-10">
+        <a href="/shop/" class="inline-flex items-center border border-stone-300 hover:border-stone-900 text-stone-900 px-8 py-3 rounded font-medium uppercase tracking-wider text-sm transition-colors">
+          View All Products
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="py-16 lg:py-20 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading 
+        title="New Arrivals" 
+        subtitle="Fresh finds just landed in the collection."
+      />
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-6">
+        {newArrivals.map(product => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+      
+      <div class="text-center mt-10">
+        <a href="/shop/" class="inline-flex items-center bg-earth-700 hover:bg-earth-600 text-cream-50 px-8 py-3 rounded font-medium uppercase tracking-wider text-sm transition-colors">
+          Shop New Arrivals
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Banner -->
+  <section class="py-12 bg-stone-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="text-3xl font-heading font-bold text-cream-50 mb-1">CE / EN71</div>
+          <p class="text-sm text-stone-400">Certified Safe Toys</p>
+        </div>
+        <div>
+          <div class="text-3xl font-heading font-bold text-cream-50 mb-1">Free Ship</div>
+          <p class="text-sm text-stone-400">Over ₹2,999</p>
+        </div>
+        <div>
+          <div class="text-3xl font-heading font-bold text-cream-50 mb-1">30 Days</div>
+          <p class="text-sm text-stone-400">Easy Returns</p>
+        </div>
+        <div>
+          <div class="text-3xl font-heading font-bold text-cream-50 mb-1">Handpicked</div>
+          <p class="text-sm text-stone-400">Curated Quality</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-16 lg:py-24 bg-cream-100">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-heading text-2xl lg:text-3xl font-bold text-stone-900 mb-4">Stay Solid</h2>
+      <p class="text-stone-600 mb-8 max-w-lg mx-auto">Subscribe for new drops, decor tips, and exclusive offers. No spam—just the good stuff.</p>
+      
+      <form 
+        class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" 
+        onsubmit="event.preventDefault(); alert('Thanks for subscribing! (Frontend demo)')"
+      >
+        <input 
+          type="email" 
+          placeholder="your@email.com" 
+          required
+          class="flex-1 bg-white border border-stone-300 rounded px-4 py-3 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-earth-700"
+        />
+        <button type="submit" class="bg-earth-700 hover:bg-earth-600 text-cream-50 px-6 py-3 rounded font-medium uppercase tracking-wider text-sm transition-colors whitespace-nowrap">
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/astro/SectionHeading.astro';
+import ProductCard from '../../components/astro/ProductCard.astro';
+import { getProductsByCategory } from '../../data/products.js';
+
+const toys = getProductsByCategory('toys');
+---
+
+<BaseLayout title="Shop Toys | roktheory.co" description="Safe, durable toys built to last.">
+  <!-- Category Hero -->
+  <section class="bg-stone-900 py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-heading text-4xl lg:text-5xl font-bold text-cream-50 mb-4">Toys</h1>
+      <p class="text-stone-300 max-w-xl mx-auto">Safe, durable, and built for endless adventures. CE / EN71 certified.</p>
+    </div>
+  </section>
+
+  <section class="py-12 lg:py-16 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-8">
+        <p class="text-sm text-stone-500">Showing {toys.length} products</p>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+        {toys.map(product => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

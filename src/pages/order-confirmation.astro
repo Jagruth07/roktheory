@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Order Confirmed | roktheory.co" description="Thank you for your order at roktheory.co.">
+  <section class="py-24 lg:py-32 bg-cream-50">
+    <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="mb-6">
+        <div class="w-16 h-16 bg-earth-700 rounded-full flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cream-50">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="font-heading text-3xl font-bold text-stone-900 mb-3">Thank You!</h1>
+      <p class="text-stone-600 mb-2">Your order has been placed successfully.</p>
+      <p class="text-stone-500 text-sm mb-8">Order #ROK-DEMO-001 · Confirmation email sent to your inbox.</p>
+
+      <div class="bg-white border border-stone-200 rounded-lg p-6 text-left mb-8">
+        <h3 class="font-heading font-bold text-stone-900 mb-4">What happens next?</h3>
+        <ul class="space-y-3 text-sm text-stone-600">
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-earth-700 text-cream-50 text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+            <span>We will send you a shipping confirmation within 1–2 business days.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-earth-700 text-cream-50 text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+            <span>Track your order using the link in your confirmation email.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-earth-700 text-cream-50 text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+            <span>Enjoy your new toys and decor! Share your setup with #roktheory.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/shop/" class="inline-flex items-center justify-center bg-earth-700 hover:bg-earth-600 text-cream-50 px-8 py-3 rounded font-medium uppercase tracking-wider text-sm transition-colors">
+          Continue Shopping
+        </a>
+        <a href="/" class="inline-flex items-center justify-center border border-stone-300 hover:border-stone-900 text-stone-900 px-8 py-3 rounded font-medium uppercase tracking-wider text-sm transition-colors">
+          Back to Home
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

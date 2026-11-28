@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Page Not Found | roktheory.co" description="The page you are looking for does not exist.">
+  <section class="py-24 lg:py-32 bg-cream-50">
+    <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="mb-8">
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-stone-300">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="9" x2="9" y1="9" y2="9"/>
+          <line x1="15" x2="15" y1="9" y2="9"/>
+          <path d="M8 16c1.5-1 3.5-1.5 5.5-1s3 1.5 3.5 2.5"/>
+          <path d="M7 7l-2-2"/>
+          <path d="M17 7l2-2"/>
+        </svg>
+      </div>
+      <h1 class="font-heading text-6xl font-bold text-stone-900 mb-4">404</h1>
+      <p class="text-xl text-stone-600 mb-2">Page not found</p>
+      <p class="text-stone-500 mb-10 max-w-md mx-auto">
+        The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/" class="inline-flex items-center bg-earth-700 hover:bg-earth-600 text-cream-50 px-8 py-3 rounded font-medium uppercase tracking-wider text-sm transition-colors">
+          Go Home
+        </a>
+        <a href="/shop/" class="inline-flex items-center border border-stone-300 hover:border-earth-700 text-stone-900 hover:text-earth-700 px-8 py-3 rounded font-medium uppercase tracking-wider text-sm transition-colors">
+          Browse Shop
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+const { product } = Astro.props;
+
+function formatPrice(p) {
+  return `₹${p.toLocaleString('en-IN')}`;
+}
+
+const imageUrl = `https://placehold.co/400x400/292524/e7e5e4?text=${encodeURIComponent(product.name)}`;
+---
+
+<div class="group block" data-category={product.category} data-price={product.salePrice || product.price} data-rating={product.rating}>
+  <a href={`/product/${product.slug}/`} class="block">
+    <div class="relative aspect-square overflow-hidden rounded bg-stone-100 mb-3">
+      <img 
+        src={imageUrl} 
+        alt={product.name}
+        loading="lazy"
+        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      
+      {product.salePrice && (
+        <span class="absolute top-2 left-2 bg-amber-500 text-stone-900 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">
+          Sale
+        </span>
+      )}
+      
+      {product.stock < 10 && (
+        <span class="absolute top-2 right-2 bg-earth-700 text-cream-50 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">
+          Low Stock
+        </span>
+      )}
+    </div>
+
+    <div class="space-y-1">
+      <p class="text-[10px] uppercase tracking-widest text-stone-500 font-medium">
+        {product.category}
+      </p>
+      <h3 class="font-heading text-sm lg:text-base font-semibold text-stone-900 group-hover:text-earth-700 transition-colors leading-tight">
+        {product.name}
+      </h3>
+      
+      <div class="flex items-center gap-2">
+        <span class="font-medium text-stone-900">{formatPrice(product.salePrice || product.price)}</span>
+        {product.salePrice && (
+          <span class="text-sm text-stone-400 line-through">{formatPrice(product.price)}</span>
+        )}
+      </div>
+      
+      <div class="flex items-center gap-1">
+        <div class="flex">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <svg 
+              key={i}
+              class={`w-3.5 h-3.5 ${i < Math.round(product.rating) ? 'text-amber-500' : 'text-stone-300'}`}
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+          ))}
+        </div>
+        <span class="text-[11px] text-stone-400">({product.reviewCount})</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- Quick Add -->
+  <button 
+    class="w-full mt-3 bg-stone-100 hover:bg-earth-700 hover:text-cream-50 text-stone-900 py-2 rounded text-xs font-medium uppercase tracking-wider transition-colors add-to-cart-btn"
+    data-id={product.id}
+    data-name={product.name}
+    data-slug={product.slug}
+    data-price={product.salePrice || product.price}
+    data-image={imageUrl}
+    data-category={product.category}
+  >
+    Add to Cart
+  </button>
+</div>
